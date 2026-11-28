@@ -90,12 +90,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (heroStage) heroStage.classList.add('rotating');
 
+    // Trigger real-time 3D rotation in Three.js
+    if (typeof window.rotateMirrorToEdition === 'function') {
+      window.rotateMirrorToEdition(index);
+    }
+
     setTimeout(() => {
       currentEditionIndex = index;
       const data = editionsData[currentEditionIndex];
 
       if (stageBgImage) stageBgImage.src = data.image;
-      if (badgeColorName) badgeColorName.textContent = data.name;
       if (glassUiHeaderTitle) glassUiHeaderTitle.textContent = data.header;
       if (glassUiBody) glassUiBody.innerHTML = data.bodyHtml;
       if (glassFooterLeft) glassFooterLeft.textContent = data.footerLeft;
@@ -111,9 +115,26 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         if (heroStage) heroStage.classList.remove('rotating');
         isRotating = false;
-      }, 120);
+      }, 150);
     }, 280);
   }
+
+  // Hook called when user drags or spins the 3D mirrors directly
+  window.onMirrorRotated = function (index, isFinal) {
+    editionChips.forEach(chip => {
+      chip.classList.toggle('active', parseInt(chip.dataset.edition) === index);
+    });
+    if (heroPaginationBar) {
+      heroPaginationBar.style.marginLeft = `${index * 33.3}%`;
+    }
+    if (isFinal && index !== currentEditionIndex) {
+      currentEditionIndex = index;
+      const data = editionsData[currentEditionIndex];
+      if (glassUiHeaderTitle) glassUiHeaderTitle.textContent = data.header;
+      if (glassUiBody) glassUiBody.innerHTML = data.bodyHtml;
+      if (glassFooterLeft) glassFooterLeft.textContent = data.footerLeft;
+    }
+  };
 
   // Populate initial glass UI body
   if (glassUiBody && editionsData[0]) {

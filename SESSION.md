@@ -1,4 +1,11 @@
 ## 2026-11-28
+`[11:37]` User reported: "the mirrors need the face back to back to each other / was this image generations? they look different when i switch"
+Implemented real-time WebGL 3D interactive carousel engine (`mirror3d.js` using Three.js):
+- Addressed geometry jumping caused by independent 2D diffusion generations by building a unified WebGL 3D turntable scene. Three identical-geometry vanity mirrors are arranged back-to-back in an outward-facing equilateral triangle (120° apart), strictly matching the user's sketch (`media_1795836223855_ff97382d.png`).
+- Positioned camera at an extreme low-angle worm's-eye perspective looking steeply upward from the tabletop surface (`PerspectiveCamera` at y = -0.62, z = 5.75, looking at y = 0.35). The front mirror towers majestically in the foreground with active on-glass UI, while the left and right flanking mirrors display their sculpted metallic rear back casings and pedestals.
+- Created realistic PBR materials for the three editions: Glacial Silver (specular chrome aluminum), Luxury Rose Gold (warm metallic pink-copper), and Obsidian Titanium (glossy space-black gunmetal) with warm CRI 95+ LED halo bezels, reflective mirror glass, studio lighting rig, and soft contact shadows.
+- Connected real-time 3D rotation to color chips (`updateEdition`), slider arrows, and added direct touch/mouse drag-to-spin controls with dampening and automatic snapping to the nearest edition.
+- Validated all 5 HTML pages (0 broken links, 0 broken images) and deployed live to GitHub Pages.
 `[11:25]` User reported: "the mirror is too thin and too far away, and color is not shiny or differ enough. The perspective should be directly right below the mirror so it's like you looking up a huge mirror. and remove that color label on the top right"
 Remodeled the 3D rotating lineup assets and hero stage:
 - Generated new flagship commercial 3D studio renders from an extreme low-angle worm's-eye perspective right at tabletop surface looking steeply upward at towering, monumental vanity mirrors with wide proportions, sculpted unibody metallic pedestal bases, warm CRI 95+ LED halos, and high-gloss specular metallic finishes (`mirrors-lineup-silver.jpg` in chrome/glacial silver center, `mirrors-lineup-rosegold.jpg` in luxury rose gold center, and `mirrors-lineup-titanium.jpg` in deep obsidian titanium center).
