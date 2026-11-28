@@ -15,6 +15,140 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ===================================================================
+  // 3D HERO ROTATING STAGE CAROUSEL (3 MIRROR EDITIONS)
+  // ===================================================================
+  const heroStage = document.getElementById('hero-3d-stage');
+  const stageBgImage = document.getElementById('stage-bg-image');
+  const badgeColorName = document.getElementById('badge-color-name');
+  const glassUiHeaderTitle = document.getElementById('glass-header-title');
+  const glassUiBody = document.getElementById('glass-ui-body');
+  const glassFooterLeft = document.getElementById('glass-footer-left');
+  const heroPaginationBar = document.getElementById('hero-pagination-bar');
+  const prevBtn = document.getElementById('hero-prev-btn');
+  const nextBtn = document.getElementById('hero-next-btn');
+  const editionChips = document.querySelectorAll('.edition-chip[data-edition]');
+
+  const editionsData = [
+    {
+      id: 0,
+      name: "Glacial Silver Edition",
+      image: "assets/mirrors-lineup-silver.jpg",
+      header: "24°C Hà Nội ☀️",
+      bodyHtml: `
+        <div class="ui-tryon-mode">
+          <div class="tryon-strip">
+            <span style="font-size: 0.5rem; color: rgba(255,255,255,0.7); text-align: right;">Try-On</span>
+            <div class="tryon-item" title="Áo sơ mi trắng">👚</div>
+            <div class="tryon-item" title="Blazer đen">🧥</div>
+            <div class="tryon-item" title="Măng tô be">🧥</div>
+          </div>
+          <div class="tryon-status">✨ Outfit: Công sở thanh lịch</div>
+        </div>
+      `,
+      footerLeft: "Good Days • SZA"
+    },
+    {
+      id: 1,
+      name: "Luxury Rose Gold Edition",
+      image: "assets/mirrors-lineup-rosegold.jpg",
+      header: "Quét Da Chuyên Sâu ✨",
+      bodyHtml: `
+        <div class="ui-skin-mode">
+          <div style="font-weight: 700; color: #6EE7B7; border-bottom: 0.5px solid rgba(110,231,183,0.3); padding-bottom: 2px;">Chỉ Số Da: 96 / 100</div>
+          <div class="skin-metric-row"><span>Độ ẩm:</span> <span class="skin-metric-val">72% (Tối ưu)</span></div>
+          <div class="skin-metric-row"><span>Dầu:</span> <span class="skin-metric-val">18% (Cân bằng)</span></div>
+          <div class="skin-metric-row"><span>Lỗ chân lông:</span> <span class="skin-metric-val">Sạch sâu</span></div>
+          <div style="font-size: 0.48rem; color: #CBD5E1; margin-top: 2px;">💡 Khuyên dùng: Serum HA</div>
+        </div>
+      `,
+      footerLeft: "Routine Sáng • 4 Bước"
+    },
+    {
+      id: 2,
+      name: "Obsidian Titanium Edition",
+      image: "assets/mirrors-lineup-titanium.jpg",
+      header: "Mijia Smart Home 🏡",
+      bodyHtml: `
+        <div class="ui-smarthome-mode">
+          <div style="font-weight: 700; color: #C084FC; border-bottom: 0.5px solid rgba(192,132,252,0.3); padding-bottom: 2px;">Thiết Bị Phòng Ngủ</div>
+          <div>💡 Đèn ngủ: 80% Ấm</div>
+          <div>❄️ Điều hòa: 24°C Dịu</div>
+          <div>🍃 Không khí: AQI 12</div>
+        </div>
+      `,
+      footerLeft: "Morning Acoustic Jazz"
+    }
+  ];
+
+  let currentEditionIndex = 0;
+  let isRotating = false;
+
+  function updateEdition(index) {
+    if (isRotating || index === currentEditionIndex) return;
+    isRotating = true;
+
+    if (heroStage) heroStage.classList.add('rotating');
+
+    setTimeout(() => {
+      currentEditionIndex = index;
+      const data = editionsData[currentEditionIndex];
+
+      if (stageBgImage) stageBgImage.src = data.image;
+      if (badgeColorName) badgeColorName.textContent = data.name;
+      if (glassUiHeaderTitle) glassUiHeaderTitle.textContent = data.header;
+      if (glassUiBody) glassUiBody.innerHTML = data.bodyHtml;
+      if (glassFooterLeft) glassFooterLeft.textContent = data.footerLeft;
+
+      editionChips.forEach(chip => {
+        chip.classList.toggle('active', parseInt(chip.dataset.edition) === currentEditionIndex);
+      });
+
+      if (heroPaginationBar) {
+        heroPaginationBar.style.marginLeft = `${currentEditionIndex * 33.3}%`;
+      }
+
+      setTimeout(() => {
+        if (heroStage) heroStage.classList.remove('rotating');
+        isRotating = false;
+      }, 120);
+    }, 280);
+  }
+
+  // Populate initial glass UI body
+  if (glassUiBody && editionsData[0]) {
+    glassUiBody.innerHTML = editionsData[0].bodyHtml;
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const newIndex = (currentEditionIndex - 1 + editionsData.length) % editionsData.length;
+      updateEdition(newIndex);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const newIndex = (currentEditionIndex + 1) % editionsData.length;
+      updateEdition(newIndex);
+    });
+  }
+
+  editionChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const index = parseInt(chip.dataset.edition);
+      updateEdition(index);
+    });
+  });
+
+  if (heroStage) {
+    heroStage.style.cursor = 'pointer';
+    heroStage.addEventListener('click', () => {
+      const newIndex = (currentEditionIndex + 1) % editionsData.length;
+      updateEdition(newIndex);
+    });
+  }
+
   // 2. Interactive 5-Feature Explorer on Homepage
   const featureButtons = document.querySelectorAll('.mode-tab-btn[data-feature]');
   const featureImg = document.getElementById('feature-dynamic-image');

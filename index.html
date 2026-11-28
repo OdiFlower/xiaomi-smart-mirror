@@ -37,22 +37,40 @@
     </div>
   </nav>
 
-  <!-- Official Xiaomi Store Hero Banner (Matching Official mi.com Store) -->
+  <!-- Official Xiaomi Store Hero Banner with 3D Rotating Mirrors -->
   <section class="mi-store-hero">
-    <button class="mi-slider-arrow prev" aria-label="Previous slide">‹</button>
-    <button class="mi-slider-arrow next" aria-label="Next slide">›</button>
+    <button class="mi-slider-arrow prev" id="hero-prev-btn" aria-label="Previous mirror edition">‹</button>
+    <button class="mi-slider-arrow next" id="hero-next-btn" aria-label="Next mirror edition">›</button>
 
     <div class="mi-hero-container">
       <div class="mi-hero-grid">
         <div class="mi-hero-content">
           <h1 class="mi-hero-title"><span class="brand-xiaomi">xiaomi</span> Smart AI Mirror</h1>
+          
+          <!-- 1 General Corny Commercial Slogan -->
           <div class="mi-hero-slogan">Chuẩn nhan sắc, sáng phong cách</div>
           <div class="mi-hero-corny-quote">"Soi là mê — Đẹp chuẩn AI mỗi sớm mai!"</div>
           
           <div class="mi-hero-price-wrap">
-            <span class="mi-hero-price">4.990.000 ₫</span>
+            <span class="mi-hero-price" id="hero-price">4.990.000 ₫</span>
             <span class="mi-hero-old-price">5.890.000 ₫</span>
             <span class="mi-hero-discount-tag">-15% Đặt Trước</span>
+          </div>
+
+          <!-- Color Edition Switcher Chips -->
+          <div class="mi-edition-selector">
+            <span class="edition-label">Phiên bản màu sắc:</span>
+            <div class="edition-chips">
+              <button class="edition-chip active" data-edition="0" title="Bạc Ánh Kim (Glacial Silver)">
+                <span class="chip-color silver"></span> Bạc Ánh Kim
+              </button>
+              <button class="edition-chip" data-edition="1" title="Vàng Ánh Hồng (Rose Gold)">
+                <span class="chip-color rosegold"></span> Vàng Hồng
+              </button>
+              <button class="edition-chip" data-edition="2" title="Xám Titan (Titanium Gray)">
+                <span class="chip-color titanium"></span> Xám Titan
+              </button>
+            </div>
           </div>
 
           <div class="mi-hero-btn-group">
@@ -61,15 +79,43 @@
           </div>
         </div>
 
-        <div class="mi-hero-image-wrap">
-          <img src="assets/mirror-white-studio.jpg" alt="Xiaomi Smart AI Mirror trên nền trắng với bóng tiếp xúc tự nhiên">
+        <!-- 3D Rotating Stage with Low-Angle Mirrors & Dynamic Glass UI -->
+        <div class="mi-3d-stage" id="hero-3d-stage">
+          <div class="stage-render-wrapper">
+            <img id="stage-bg-image" src="assets/mirrors-lineup-silver.jpg" alt="Xiaomi Smart AI Mirror 3D perspective from below">
+          </div>
+
+          <!-- Dynamic Color Edition Badge (Top-Right of Center Mirror) -->
+          <div class="mirror-color-badge-container">
+            <div class="mirror-color-badge" id="mirror-color-badge">
+              <span class="badge-dot"></span>
+              <span id="badge-color-name">Glacial Silver Edition</span>
+            </div>
+          </div>
+
+          <!-- Active Mirror UI Overlay (Fades In on Center Mirror) -->
+          <div class="mirror-glass-screen" id="mirror-glass-screen">
+            <div class="glass-ui-header">
+              <span class="glass-time">9:30</span>
+              <span id="glass-header-title">24°C Hà Nội ☀️</span>
+            </div>
+
+            <div class="glass-ui-body" id="glass-ui-body">
+              <!-- Dynamically populated in script.js -->
+            </div>
+
+            <div class="glass-ui-footer" id="glass-ui-footer">
+              <span id="glass-footer-left">Good Days • SZA</span>
+              <span id="glass-footer-right">▶ || 🤖</span>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Slider Pagination Track -->
       <div class="mi-slider-pagination">
         <div class="mi-pagination-track">
-          <div class="mi-pagination-bar"></div>
+          <div class="mi-pagination-bar" id="hero-pagination-bar"></div>
         </div>
       </div>
     </div>

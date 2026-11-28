@@ -286,6 +286,76 @@ img {
   border-radius: 4px;
 }
 
+/* Color Edition Selector Chips */
+.mi-edition-selector {
+  margin-bottom: 26px;
+}
+
+.edition-label {
+  font-size: 0.82rem;
+  color: #777777;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.edition-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edition-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid #EAEAEA;
+  background: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #444444;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edition-chip:hover {
+  border-color: #CCCCCC;
+  transform: translateY(-1px);
+}
+
+.edition-chip.active {
+  border-color: #FF6700;
+  color: #FF6700;
+  background: #FFF8F4;
+  box-shadow: 0 3px 10px rgba(255, 103, 0, 0.15);
+}
+
+.chip-color {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.chip-color.silver {
+  background: linear-gradient(135deg, #F0F0F0, #D9D9D9, #B8B8B8);
+  border: 1px solid #C0C0C0;
+}
+
+.chip-color.rosegold {
+  background: linear-gradient(135deg, #FAD0C4, #EAA699, #D9887A);
+  border: 1px solid #D9887A;
+}
+
+.chip-color.titanium {
+  background: linear-gradient(135deg, #4A4A4C, #2C2C2E, #141415);
+  border: 1px solid #141415;
+}
+
 .mi-hero-btn-group {
   display: flex;
   align-items: center;
@@ -340,22 +410,223 @@ img {
   line-height: 1;
 }
 
-.mi-hero-image-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* 3D Rotating Stage & Dynamic UI Overlay */
+.mi-3d-stage {
   position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1376 / 768;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
 }
 
-.mi-hero-image-wrap img {
-  max-height: 460px;
-  width: auto;
+.stage-render-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage-bg-image {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  transition: transform 0.4s ease;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
 }
 
-.mi-hero-image-wrap img:hover {
-  transform: scale(1.02);
+.mi-3d-stage.rotating #stage-bg-image {
+  opacity: 0.85;
+  transform: scale(0.975);
+}
+
+/* Color Edition Name Badge (Top-Right Corner of Center Mirror) */
+.mirror-color-badge-container {
+  position: absolute;
+  top: 6.5%;
+  left: 58.5%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.mirror-color-badge {
+  background: rgba(20, 20, 22, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mirror-color-badge .badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF6700;
+  box-shadow: 0 0 8px #FF6700;
+}
+
+.mi-3d-stage.rotating .mirror-color-badge {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Glass UI Screen (Positioned Directly Over the Center Mirror) */
+.mirror-glass-screen {
+  position: absolute;
+  top: 9.8%;
+  left: 50.05%;
+  transform: translateX(-50%);
+  width: 16.6%;
+  height: 57.5%;
+  border-radius: 14px;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+  padding: 8px 6px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mi-3d-stage.rotating .mirror-glass-screen {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+.glass-ui-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  padding: 0 2px;
+}
+
+.glass-ui-header .glass-time {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.glass-ui-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+/* Mode 1: Virtual Try-On Overlay */
+.ui-tryon-mode {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.tryon-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-end;
+  padding-right: 2px;
+}
+
+.tryon-item {
+  width: 22px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 0.5px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  backdrop-filter: blur(4px);
+}
+
+.tryon-status {
+  font-size: 0.52rem;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin-top: 4px;
+  align-self: flex-start;
+  color: #E2E8F0;
+}
+
+/* Mode 2: Clinical Skin Scan Overlay */
+.ui-skin-mode {
+  background: rgba(10, 25, 20, 0.65);
+  border: 1px solid rgba(16, 185, 129, 0.6);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.55rem;
+  color: #E6FFFA;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.skin-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skin-metric-val {
+  font-weight: 800;
+  color: #34D399;
+}
+
+/* Mode 3: Mijia Smart Home & Music Overlay */
+.ui-smarthome-mode {
+  background: rgba(25, 20, 35, 0.65);
+  border: 1px solid rgba(192, 132, 252, 0.6);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.55rem;
+  color: #F3E8FF;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  backdrop-filter: blur(6px);
+}
+
+.glass-ui-footer {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  border-radius: 9999px;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.54rem;
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
 }
 
 /* Slider arrows */
